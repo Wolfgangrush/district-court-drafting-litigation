@@ -12,7 +12,7 @@
 district-court-drafting/
 ├── .claude-plugin/                  ← Claude plugin manifest (unchanged)
 ├── agents/                          ← Canonical 6-agent specs (unchanged · single source of truth)
-├── skills/ (District Court case-type templates)                   ← case-type templates (unchanged)
+├── skills/                          ← District Court case-type templates (unchanged)
 ├── .gemini/                         ← NEW
 │   └── commands/
 │       ├── reader.toml · format.toml · drafter.toml
@@ -52,12 +52,16 @@ source ~/.zshrc
 
 ```
 <case-folder>/
-├── case-config.md           ← advocate-supplied (required)
-├── laws/                            ← put required statute PDFs here
-└── <documents>.pdf                  ← case documents
+├── state-config.md          ← copied from state-config/exemplars/<state>.md (required)
+├── citations.md             ← confirmed case citations (required)
+├── laws/                    ← put required statute PDFs here
+├── state-instruments/       ← State Court-Fees Act / Civil Manual PDFs
+└── <documents>.pdf          ← case documents
 ```
 
 ### Step 4 — Launch Gemini CLI from the plugin folder
+
+*(Must be launched from the plugin root so `.gemini/commands/*.toml` resolves `agents/<name>/<name>.md`.)*
 
 ```bash
 cd "district-court-drafting"
@@ -84,10 +88,10 @@ Gemini auto-loads `GEMINI.md` + all 7 slash commands.
 
 ## Privacy
 
-- ✅ **Gemini paid tier** → templates, study, public-record / consented matters
-- ✅ **Local Ollama** (via parent `ailawfirm-india` CLI) → real client matters under BCI Rule 17
-- ❌ **Gemini free tier** → never for client work
-- ❌ **Any cloud LLM** for client data without consent + DPA → breach of BCI Rule 17 + Advocates Act §35
+- **Documents are sent to Gemini:** The case documents you load are sent directly to the Gemini model you use, and the model sees real names, numbers, and figures in those files. Any `[Placeholder]` labels in `case-facts.md` are a drafting aid, **not** a privacy control.
+- **Remove or mask identifiers first:** If client confidentiality requires it, remove or mask client identifiers before loading documents into your case folder (you can optionally use the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository by hand as a manual pre-processing step).
+- ✅ **Gemini paid tier** → templates, study, public-record / consented matters (with appropriate client consent and DPA under BCI rules)
+- ❌ **Gemini free tier** → never for client work (prompts may be used for training)
 
 ---
 
@@ -95,7 +99,7 @@ Gemini auto-loads `GEMINI.md` + all 7 slash commands.
 
 **Forum:** District Courts across India (civil + criminal sides)
 
-**Case types covered:** Plaint · Written Statement · Replication · O.6 R.17 amendment · O.7 R.11 rejection · O.8 CPC defence · O.39 R.1-2 injunction · Specific Relief Act suit · Criminal Complaint under BNSS 2023 (or CrPC 1973 if cause pre-1 July 2024) · Section 200 CrPC / 223 BNSS complaint · Section 482 CrPC / 528 BNSS
+**Case types covered:** Plaint · Written Statement · Replication / Amendment Pleading · Interlocutory Applications (O.39 R.1-2 injunction, O.6 R.17 amendment, O.9 restoration, s.5 Limitation Act) · Petitions (Succession, Probate, Matrimonial, Maintenance s.144 BNSS) · Specific Relief Act suit · Private Criminal Complaint (s.223 BNSS / s.200 CrPC) · Regular Bail (s.483 BNSS / s.439 CrPC) · Anticipatory Bail (s.482 BNSS / s.438 CrPC) · Criminal Revision before Sessions Court (s.438/440 BNSS / s.397/399 CrPC) · Section 351 BNSS / 313 CrPC Statement
 
 ---
 

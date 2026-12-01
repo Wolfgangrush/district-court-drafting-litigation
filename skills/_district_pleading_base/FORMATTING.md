@@ -66,7 +66,7 @@ Plain-language formatting reference for `district-court-drafting`. The `state-co
 2. **FIR / Complaint particulars** (where applicable) — FIR number + date + police station + sections invoked
 3. **Custody status of accused** (for bail / anticipatory bail / 313 statement)
 4. **Dual citation** — every reference to CrPC paired with BNSS, every IPC paired with BNS, every IEA paired with BSA
-5. **Verification per CPC Order VI Rule 15** (or per BNSS Section 297 for criminal-specific affidavits)
+5. **Verification per CPC Order VI Rule 15** (or per BNSS Section 333 / CrPC Section 297 for criminal-specific affidavits)
 6. **Place + Date + Advocate signature**
 
 ## Vakalatnama

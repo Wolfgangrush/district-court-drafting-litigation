@@ -1,7 +1,7 @@
 <div align="center">
 <img src="docs/banner.png" width="820"/>
 
-**Open-source Claude-compatible plugin for drafting Indian District Court pleadings — civil + criminal, 25+ States, six-agent pipeline.**
+**Open-source Claude-compatible plugin for drafting Indian District Court pleadings — civil + criminal, 16 State/regional exemplars, six-agent pipeline.**
 
 Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 
@@ -15,7 +15,7 @@ Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 
 > **Open-source Claude-compatible plugin for drafting pleadings before District Courts across India — written for the District-court advocate who has never installed a plugin before.**
 >
-> Six-agent drafting pipeline · twelve case-type skills · State-aware design covering 16 State exemplars (covering all major District-court jurisdictions in India).
+> Six-agent drafting pipeline · ten case-type skills (plus two shared base skills) · State-aware design covering 16 State/regional exemplars (covering major District-court jurisdictions in India).
 >
 > Released under MIT. Open infrastructure for the legal community. No commercial engagement offered through this repository — see Disclaimer below.
 
@@ -23,7 +23,7 @@ Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 >
 > This software generates assistive drafts and suggestions only. Every legal claim, citation, statute reference, procedural step, deadline calculation, and ground of relief must be independently verified by a qualified human practitioner before filing, advising a client, or relying on the output. The publisher accepts no liability for outputs used without verification.
 
-> 🛡️ **Privacy primitive — Reader agent invokes the gateway:** This drafting plugin's **Reader agent** (the first agent in the 6-agent pipeline) calls [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) (MIT · wolfgang_rush) on the user's case folder BEFORE any cloud-LLM call. Real client names · government IDs · case numbers · phone numbers · currency amounts are replaced with placeholders (`[PERSON_1]` · `[AADHAAR_1]` · `[CASE_NO_1]` · etc.) in a session-scoped in-memory token map that never touches disk. Downstream agents (Format · Drafter · Verifier · Refiner) work entirely on the sanitized text. The **Overseer agent** (the final agent) calls `desanitize()` to restore real values in the final pleading before it reaches the file system. Cloud LLM vendors never see your client's real PII.
+> 🔒 **Privacy notice — no built-in pseudonymisation:** The case documents you load into your session are sent directly to the AI model you use (Claude or Gemini), and the model sees real names, numbers, and figures in those files. Any `[Placeholder]` labels in `case-facts.md` are a drafting aid, **not** a privacy control. If client confidentiality requires it, remove or mask client identifiers before loading documents into your case folder (for example, you can optionally use the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository by hand as a manual pre-processing step before invoking the pipeline).
 
 
 ## 🚀 Install — wolfgang_rush marketplace
@@ -124,13 +124,13 @@ District Courts vary materially across States — on the Court-Fees Schedule, on
 | 7 | **Delhi** | `state-config/exemplars/delhi.md` | Court Fees Act 1870 (central) + Delhi Civil Courts (Amendment) Acts. |
 | 8 | **Uttar Pradesh / Uttarakhand** | `state-config/exemplars/uttar-pradesh-uttarakhand.md` | UP Court Fees Act 1870 + Civil Courts Act 1887. |
 | 9 | **Madhya Pradesh / Chhattisgarh** | `state-config/exemplars/madhya-pradesh-chhattisgarh.md` | MP Court Fees Act 1870 + Civil Courts Act 1958 (extends to CG). |
-| 10 | **West Bengal** | `state-config/exemplars/west-bengal.md` | Court Fees Act 1870 (West Bengal Amendment) + Bengal Civil Courts Act 1887. |
+| 10 | **West Bengal** | `state-config/exemplars/west-bengal.md` | West Bengal Court-Fees Act 1970 + Bengal, Agra and Assam Civil Courts Act 1887. |
 | 11 | **Bihar / Jharkhand** | `state-config/exemplars/bihar-jharkhand.md` | Bihar Court Fees Act 1870 + Civil Courts Act 1887 (extends to JH). |
 | 12 | **Punjab / Haryana / Chandigarh** | `state-config/exemplars/punjab-haryana-chandigarh.md` | Court Fees (Punjab Amendment) Act + Punjab Courts Act 1918. |
 | 13 | **Rajasthan** | `state-config/exemplars/rajasthan.md` | Rajasthan Court Fees and Suits Valuation Act 1961 + Rajasthan Civil Courts Ordinance 1950. |
 | 14 | **Odisha** | `state-config/exemplars/odisha.md` | Court Fees Act 1870 (Odisha Amendment) + Bengal Civil Courts Act 1887 (extends to OD). |
-| 15 | **North-East States** | `state-config/exemplars/north-east-states.md` | Assam / Arunachal / Meghalaya / Manipur / Mizoram / Nagaland / Tripura / Sikkim — combined exemplar with per-State overlays for the seven NE States + Sikkim. |
-| 16 | **Jammu & Kashmir / Ladakh** | `state-config/exemplars/jammu-kashmir-ladakh.md` | J&K Court Fees Act 1977 + J&K Civil Courts Act 1976 (continues post-2019 reorganisation). |
+| 15 | **North-East States** | `state-config/exemplars/north-east-states.md` | Assam / Arunachal / Meghalaya / Manipur / Mizoram / Nagaland / Tripura / Sikkim — stub combined exemplar (community contribution welcomed). |
+| 16 | **Jammu & Kashmir / Ladakh** | `state-config/exemplars/jammu-kashmir-ladakh.md` | Stub exemplar — post-2019 reorganisation transition applying CPC 1908 and central Court-Fees Act 1870 (superseding earlier J&K Court Fees Act, Samvat 1977; verify local UT practice notifications). |
 
 **How a State exemplar works:** copy the one for your State into your case folder, rename it to `state-config.md`, verify the values (pecuniary limits move when the State amends them; check the latest), and the plugin renders your pleading in your State's idiom — with your State's Court-Fees Schedule citation, your State's Civil Manual reference, your State's Vakalatnama format.
 
@@ -138,7 +138,7 @@ District Courts vary materially across States — on the Court-Fees Schedule, on
 
 ## Case-type skills (full inventory)
 
-The plugin ships **twelve case-type skills**, civil + criminal. Each is grounded in the statutory authority below.
+The plugin ships **ten case-type skills** (plus two shared base skills), civil + criminal. Each is grounded in the statutory authority below.
 
 ### Civil-side skills
 
@@ -152,7 +152,7 @@ The plugin ships **twelve case-type skills**, civil + criminal. Each is grounded
 
 #### 3. `petition-draft` — District Court Petitions
 
-**Statutory authority:** CPC + the specific subject-matter statute (e.g. Section 27 Hindu Marriage Act before a District Judge exercising matrimonial jurisdiction; Guardian and Wards Act 1890 before a District Judge; Indian Succession Act 1925 before a District Judge in probate / letters of administration matters). **Use case:** non-suit petitions that the District Court entertains by virtue of the subject-matter statute. **Facts asked for:** the statute under which the petition is filed, the relief sought under that statute, the conditions precedent (e.g. one year of marriage for divorce under HMA Section 14, three years of stay together for divorce on cruelty under HMA Section 13(1)(ia), territorial-jurisdiction proof). **Output:** complete petition tailored to the subject-matter statute.
+**Statutory authority:** CPC + the specific subject-matter statute (e.g. Section 19 Hindu Marriage Act 1955 for matrimonial jurisdiction before a District Judge / Family Court; Guardian and Wards Act 1890 before a District Judge; Indian Succession Act 1925 before a District Judge in probate / letters of administration matters). **Use case:** non-suit petitions that the District Court entertains by virtue of the subject-matter statute. **Facts asked for:** the statute under which the petition is filed, the relief sought under that statute, the conditions precedent (e.g. one year of marriage before filing divorce under HMA Section 14, one year of living separately for divorce by mutual consent under HMA Section 13B(1), territorial-jurisdiction proof under HMA Section 19). **Output:** complete petition tailored to the subject-matter statute.
 
 #### 4. `application-draft` — Interlocutory Application
 
@@ -180,7 +180,7 @@ The plugin uses the **Bharatiya Nagarik Suraksha Sanhita 2023** (BNSS) section n
 
 #### 9. `criminal-revision-draft` — Criminal Revision
 
-**Statutory authority:** BNSS Sections 438 and 442 (corresponding to CrPC Sections 397 and 401). **Use case:** revision against interlocutory or final orders not amenable to appeal — discharge, framing of charge, summoning order, sentence revision. **Facts asked for:** the impugned order, the revisional limb invoked (jurisdiction / illegality / propriety), supporting case-law. **Output:** complete criminal revision.
+**Statutory authority:** BNSS Sections 438 and 440 (Sessions Judge revision; corresponding to CrPC Sections 397 and 399; High Court revision is under BNSS Section 442 / CrPC Section 401). **Use case:** revision against interlocutory or final orders not amenable to appeal — discharge, framing of charge, summoning order, sentence revision. **Facts asked for:** the impugned order, the revisional limb invoked (jurisdiction / illegality / propriety), supporting case-law. **Output:** complete criminal revision.
 
 #### 10. `bnss-313-statement-draft` — Statement of Accused
 
@@ -201,7 +201,7 @@ The plugin is built on the **Anthropic Agent SDK** convention — six markdown a
 
 **What it does:** walks every file in your case folder — PDFs, DOCXs, scanned image of FIR, voice notes (transcribed), notes you typed — and extracts the facts in a structured form. It writes `case-facts.md` with a per-document audit log so you know which fact came from which document, and `annexure-candidates.md` mapping each document to a proposed EXHIBIT slot. If a statute PDF that the case-type skill requires is missing from the `laws/` folder, the Reader halts and asks you to supply it.
 
-**Skills it loads:** `_drafting_common` + the specific case-type skill's `case-facts-questions.md`.
+**Skills it loads:** `_drafting_common` + the active case-type skill's `SKILL.md`.
 
 ### 2. `format` — second agent
 
@@ -229,7 +229,7 @@ The plugin is built on the **Anthropic Agent SDK** convention — six markdown a
 
 ### 6. `overseer` — sixth and final agent
 
-**What it does:** reads the polished draft with an opposing-counsel lens. Flags weak prayers, attackable defects, missing limbs of argument, contradictions between paragraphs, gaps in the Statement of Facts, jurisdictional vulnerabilities, limitation vulnerabilities. Writes `opposing-notes.md` and copies the polished draft to `final-draft.docx`.
+**What it does:** reads the polished draft with an opposing-counsel lens. Flags weak prayers, attackable defects, missing limbs of argument, contradictions between paragraphs, gaps in the Statement of Facts, jurisdictional vulnerabilities, limitation vulnerabilities. Writes `opposing-notes.md` (and `opposing-notes.docx`) and produces `final-draft.md` and `final-draft.docx`.
 
 **Skills it loads:** `_drafting_common` (opposing-counsel ruleset).
 
@@ -245,6 +245,7 @@ This section assumes **no prior technical background**. If you have used a plugi
 - **Claude Desktop application** — Anthropic's GUI application, download from <https://claude.ai/download>
 - A working internet connection (one-time, for cloning the plugin)
 - Either Microsoft Word or LibreOffice on your computer to open the `.docx` output
+- **`pandoc`**, **`python3`**, and **`python-docx`** (required for rendering Markdown drafts to formatted `.docx` files via `pair_md_to_docx.sh` and `fix_docx_tables.py`): install `pandoc` (`brew install pandoc` on macOS, `sudo apt install pandoc` on Linux, or from <https://pandoc.org/installing.html> on Windows) and install Python dependencies from the repository root with `pip install -r requirements.txt`
 
 ### Step 1 — install Claude Desktop
 
@@ -319,19 +320,19 @@ Suppose you wish to draft a **Suit for Specific Performance of an Agreement to S
 ```
 ~/Desktop/cases/
 └── spec-perf-plot-DDMMYYYY/
+    ├── CLAUDE.md                 ← case context (case type · side · State · court · parties)
     ├── state-config.md           ← copied from state-config/exemplars/maharashtra.md
-    ├── facts/
-    │   ├── agreement-to-sell-DD.MM.YYYY.pdf
-    │   ├── 7/12-extract-DD.MM.YYYY.pdf
-    │   ├── notice-to-defendant-DD.MM.YYYY.pdf
-    │   ├── defendant-reply-DD.MM.YYYY.pdf
-    │   └── photographs-of-property/
+    ├── citations.md              ← your confirmed list of case citations
     ├── laws/
     │   ├── specific-relief-act-1963.pdf
     │   ├── transfer-of-property-act-1882.pdf
-    │   ├── limitation-act-1963.pdf
+    │   └── limitation-act-1963.pdf
+    ├── state-instruments/
     │   └── maharashtra-court-fees-act-1959.pdf
-    └── notes.md                   ← your free-form notes about the facts and strategy
+    ├── 01-agreement-to-sell-DD.MM.YYYY.pdf
+    ├── 02-7-12-extract-DD.MM.YYYY.pdf
+    ├── 03-notice-to-defendant-DD.MM.YYYY.pdf
+    └── 04-defendant-reply-DD.MM.YYYY.pdf
 ```
 
 ### Step 2 — copy the State exemplar
@@ -339,8 +340,12 @@ Suppose you wish to draft a **Suit for Specific Performance of an Agreement to S
 From inside the plugin folder, copy the State exemplar for your State:
 
 ```bash
-# macOS / Linux
-cp ~/.claude/plugins/district-court-drafting/state-config/exemplars/maharashtra.md \
+# macOS
+cp ~/Library/Application\ Support/Claude/plugins/district-court-drafting/state-config/exemplars/maharashtra.md \
+   ~/Desktop/cases/spec-perf-plot-DDMMYYYY/state-config.md
+
+# Linux
+cp ~/.config/Claude/plugins/district-court-drafting/state-config/exemplars/maharashtra.md \
    ~/Desktop/cases/spec-perf-plot-DDMMYYYY/state-config.md
 ```
 
@@ -466,7 +471,7 @@ This plugin is one in the **wolfgang_rush** family of Indian legal-drafting plug
 |---|---|---|
 | `supreme-court-drafting` | [supreme-court-drafting-litigation](https://github.com/Wolfgangrush/supreme-court-drafting-litigation) | SLPs · Writ Art 32 · Transfer · Review · Curative — Supreme Court of India |
 | `indian-hc-drafting` | [indian-hc-drafting-litigation](https://github.com/Wolfgangrush/indian-hc-drafting-litigation) | Pleadings across all 25 Indian High Courts (bench-config-aware) |
-| `district-court-drafting` (this) | [district-court-drafting-litigation](https://github.com/Wolfgangrush/district-court-drafting-litigation) | Plaints · WS · CPC applications · BNSS complaints across 25+ States (state-config) |
+| `district-court-drafting` (this) | [district-court-drafting-litigation](https://github.com/Wolfgangrush/district-court-drafting-litigation) | Plaints · WS · CPC applications · BNSS complaints across 16 State/regional exemplars (state-config) |
 | `indian-family-drafting` | [indian-family-drafting-litigation](https://github.com/Wolfgangrush/indian-family-drafting-litigation) | HMA · SMA · IDA · matrimonial · custody · DV Act · maintenance · adoption |
 | `indian-contracts-drafting` | [indian-contracts-drafting-litigation](https://github.com/Wolfgangrush/indian-contracts-drafting-litigation) | MSA · NDA · employment · lease · sale · GPA · SHA · will · loan · arbitration |
 | `indian-banking-drafting` | [indian-banking-drafting-litigation](https://github.com/Wolfgangrush/indian-banking-drafting-litigation) | DRT · SARFAESI · NI Act 138 · IBC §7 / §95 · DRAT |
@@ -496,8 +501,9 @@ States are supported via the State-config architecture; community contribution f
 
 ## Roadmap
 
-- [x] **v0.1.0-alpha (current)** — `_drafting_common` + `_district_pleading_base` + civil-side and criminal-side skill scaffolds + 6-agent pipeline + 16 State exemplars
-- [ ] **v0.1.x** — bug fixes, language-register polish, State-config refinements driven by user feedback
+- [x] **v0.1.0-alpha** — `_drafting_common` + `_district_pleading_base` + civil-side and criminal-side skill scaffolds + 6-agent pipeline + 16 State exemplars
+- [x] **v0.2.3-alpha (current)** — filing-grade render discipline (`build_reference_docx.py`, `fix_docx_tables.py`, `pair_md_to_docx.sh`), explicit per-agent `.md`/`.docx` output pairing, and optional QC stages (Stages 4–6)
+- [ ] **v0.2.x** — bug fixes, language-register polish, State-config refinements driven by user feedback
 - [ ] **v0.x onward** — civil-side and criminal-side case-type coverage deepening, State-specific Court-Fees Schedule + Civil Manual + Vakalatnama-format refinements, Commercial-Court extension (Commercial Courts Act 2015), and additional case-type skills as the community contributes
 - [ ] **v1.0.0** — Stable release after community-validated use across multiple States
 

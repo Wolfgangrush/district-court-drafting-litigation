@@ -22,7 +22,7 @@ petition_subtypes:
   - MATRIMONIAL_DIVORCE_CONTESTED  # Section 13 HMA 1955
   - MATRIMONIAL_JUDICIAL_SEPARATION # Section 10 HMA 1955
   - MATRIMONIAL_RCR            # Section 9 HMA 1955 (Restitution of Conjugal Rights)
-  - MAINTENANCE                # Section 125 BNSS (corresponding to Section 125 CrPC) — Family Court / Magistrate
+  - MAINTENANCE                # Section 144 BNSS (corresponding to Section 125 CrPC) — Family Court / Magistrate
   - INDIGENT_PERMISSION        # Order XXXIII CPC (overlap with Application skill)
   - WINDING_UP                 # Companies Act 2013 (NCLT — separate forum)
   - OTHER_STATUTORY_PETITION   # any petition under a specific statute
@@ -112,11 +112,11 @@ exhibit_order:
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+Pre-populated baseline:
 ```
 ${CLAUDE_PLUGIN_ROOT}/skills/petition-draft/format-from-user.md
 ```
-Fail-stop until populated.
+No fail-stop — Drafter uses the shipped baseline automatically. For per-case style overrides without editing plugin source files, place an optional `format-from-user.md` inside `<case-folder>/`.
 
 ## Falsification triggers
 

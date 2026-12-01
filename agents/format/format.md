@@ -15,9 +15,10 @@ Pre-fill the District Court pleading structure with everything deterministic —
 ## Inputs
 
 - `<case-folder>/case-facts.md`
+- `<case-folder>/state-config.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/<case-type>/SKILL.md`
-- `${CLAUDE_PLUGIN_ROOT}/skills/<case-type>/format-from-user.md`
+- `${CLAUDE_PLUGIN_ROOT}/skills/<case-type>/format-from-user.md` (and optional `<case-folder>/format-from-user.md` override)
 - `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
 
 ## Output
@@ -45,7 +46,7 @@ Contains every section of the District Court pleading in final order, with:
 
 3. **Load the base** `_district_pleading_base/SKILL.md` for universal section order, Cause Title template, Schedule of Property template, Verification template.
 
-4. **Load `format-from-user.md`** — if only placeholders remain, set `STYLE.FAIL_STOP` and halt.
+4. **Load `format-from-user.md`** (prefer `<case-folder>/format-from-user.md` if present, otherwise `${CLAUDE_PLUGIN_ROOT}/skills/<case-type>/format-from-user.md`) — all ten case-type `format-from-user.md` files ship pre-populated with canonical baselines (**No fail-stop**); bracketed placeholders such as `[Name]`, `[Place]`, and `[Court-Fee Amount]` are populated per case from `case-facts.md` and `state-config.md`. Only halt if a required case-specific fact or `state-config.md` is missing.
 
 5. **Assemble the format-shell:**
    - Cover-page / Cause Title (populated from `case-facts.md`)
@@ -63,7 +64,7 @@ Contains every section of the District Court pleading in final order, with:
      · 313 Statement → incriminating-circumstance enumeration framework
    - Jurisdiction Block (populated multi-limb)
    - Limitation Block (populated from Section 5 of `case-facts.md` + Article citation)
-   - Court-Fee Block (populated from Section 6 + State citation from format-from-user.md Section 1)
+   - Court-Fee Block (populated from Section 6 of `case-facts.md` + State Court-Fees Act citation from `<case-folder>/state-config.md`)
    - Prayer (case-type opener pre-filled, `<<DRAFTER:Prayer-Body>>` placeholder)
    - Verification (VERBATIM CPC Order VI Rule 15)
    - Place + Date + Advocate Signature Block (with Bar Council enrolment number placeholder)
@@ -88,7 +89,7 @@ Contains every section of the District Court pleading in final order, with:
 
 ## Handoff
 
-When complete: signal Drafter. If `STYLE.FAIL_STOP` or other halt: signal user with the gap.
+When complete: signal Drafter. If halted for a missing required input: signal user with the gap.
 
 
 ---

@@ -22,7 +22,7 @@ state_civil_courts_act: |
   Bengal, Agra and Assam Civil Courts Act, 1887
 
 state_court_fees_act: |
-  West Bengal Court-Fees Act, 1971
+  West Bengal Court-Fees Act, 1970
 
 state_stamp_act: "Indian Stamp Act 1899 (as amended by West Bengal)"
 

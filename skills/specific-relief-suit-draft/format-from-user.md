@@ -68,7 +68,7 @@ In the premises aforesaid, it is most respectfully prayed that this Hon'ble Cour
 
 (b) In the alternative, pass a decree directing the Defendant to refund the sum of ₹[amount] paid by the Plaintiff together with interest at [rate] from <DD.MM.YYYY> and damages of ₹[amount] under Section 22 of the Specific Relief Act, 1963;
 
-(c) Pass a decree for perpetual injunction restraining the Defendant from alienating / encumbering / parting with possession of the suit property pending the disposal of the suit;
+(c) Pass a decree for perpetual injunction under Section 38 of the Specific Relief Act, 1963 restraining the Defendant from alienating, encumbering, or parting with possession of the suit property (for interim protection pending disposal of the suit, file a separate accompanying application for temporary injunction under Order XXXIX Rules 1 and 2 CPC);
 
 (d) Award the costs of the suit;
 

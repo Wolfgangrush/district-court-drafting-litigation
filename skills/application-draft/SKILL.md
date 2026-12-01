@@ -16,7 +16,7 @@ case_type_line: CIVIL APPLICATION
 application_subtypes:
   - TEMPORARY_INJUNCTION       # Order XXXIX Rules 1 and 2 CPC
   - AD_INTERIM_INJUNCTION      # ex parte interim under Order XXXIX Rule 3 proviso
-  - RESTORATION                # Order IX Rules 4 (ex parte decree) / 9 (dismissal for default) / 13 (decree set aside)
+  - RESTORATION                # Order IX Rules 4 (dismissal under R.2/R.3) / 9 (dismissal for plaintiff's default under R.8) / 13 (setting aside ex parte decree)
   - CONDONATION_OF_DELAY       # Section 5 Limitation Act 1963
   - AMENDMENT_OF_PLEADINGS     # Order VI Rule 17 CPC
   - APPOINTMENT_OF_COMMISSION  # Order XXVI Rules 9 and 10 CPC (local investigation)
@@ -80,11 +80,11 @@ exhibit_order:
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+Pre-populated baseline:
 ```
 ${CLAUDE_PLUGIN_ROOT}/skills/application-draft/format-from-user.md
 ```
-Fail-stop until populated.
+No fail-stop — Drafter uses the shipped baseline automatically. For per-case style overrides without editing plugin source files, place an optional `format-from-user.md` inside `<case-folder>/`.
 
 ## Falsification triggers
 

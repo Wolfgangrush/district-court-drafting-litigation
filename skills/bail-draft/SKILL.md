@@ -25,8 +25,9 @@ statutory_authority: |
   (corresponding to Section 439 of the Code of Criminal Procedure, 1973 —
    applicable where the FIR / proceeding was instituted prior to 1 July 2024).
   Read with:
-    · Section 480 BNSS / Section 436 CrPC — bail in bailable offences
-    · Section 481 BNSS / Section 441 CrPC — bond and surety
+    · Section 478 BNSS / Section 436 CrPC — bail in bailable offences
+    · Section 480 BNSS / Section 437 CrPC — bail in non-bailable offences (Magistrate)
+    · Section 485 BNSS / Section 441 CrPC — bond of accused and sureties
     · Section 482 BNSS / Section 438 CrPC — anticipatory bail (separate skill)
     · Article 21 of the Constitution of India — personal liberty
 jurisprudential_anchors:
@@ -110,11 +111,11 @@ exhibit_order:
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+Pre-populated baseline:
 ```
 ${CLAUDE_PLUGIN_ROOT}/skills/bail-draft/format-from-user.md
 ```
-Fail-stop until populated.
+No fail-stop — Drafter uses the shipped baseline automatically. For per-case style overrides without editing plugin source files, place an optional `format-from-user.md` inside `<case-folder>/`.
 
 ## Falsification triggers
 
@@ -125,8 +126,8 @@ Fail-stop until populated.
 
 ## Provenance
 
-- Bharatiya Nagarik Suraksha Sanhita 2023 — Sections 480, 481, 482, 483
-- Code of Criminal Procedure 1973 — Sections 436, 438, 439, 441 (transitional)
+- Bharatiya Nagarik Suraksha Sanhita 2023 — Sections 478, 480, 482, 483, 485
+- Code of Criminal Procedure 1973 — Sections 436, 437, 438, 439, 441 (transitional)
 - Constitution of India — Article 21
 - Gurbaksh Singh Sibbia, Sanjay Chandra, Arnesh Kumar, Satender Kumar Antil (cited as authority; no prose lifted)
 

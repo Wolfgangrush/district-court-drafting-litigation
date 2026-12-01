@@ -23,7 +23,7 @@ End-user guide for any advocate who wants to use this plugin to draft District C
 The plugin is a directory of markdown skill files + agent files. Clone it to wherever your Anthropic runtime discovers plugins:
 
 ```bash
-git clone https://github.com/wolfgang-rush/district-court-drafting \
+git clone https://github.com/Wolfgangrush/district-court-drafting-litigation \
   <your-anthropic-plugins-folder>/district-court-drafting
 ```
 
@@ -31,25 +31,9 @@ Verify the plugin loads in your runtime according to your runtime's standard plu
 
 ---
 
-## 3. One-time setup — paste your drafting style references
+## 3. One-time setup — copy your State configuration (and optional style overrides)
 
-Open each `format-from-user.md` file and paste your preferred drafting style for each section. Crucially, **declare your State at the top** so the plugin uses the right Court-Fees Schedule and pecuniary jurisdiction citation:
-
-```bash
-cd ~/.claude/plugins/district-court-drafting/skills
-$EDITOR specific-relief-suit-draft/format-from-user.md
-$EDITOR plaint-ws-draft/format-from-user.md
-$EDITOR application-draft/format-from-user.md
-$EDITOR petition-draft/format-from-user.md
-$EDITOR pleadings-draft/format-from-user.md
-$EDITOR criminal-complaint-draft/format-from-user.md
-$EDITOR bail-draft/format-from-user.md
-$EDITOR anticipatory-bail-draft/format-from-user.md
-$EDITOR criminal-revision-draft/format-from-user.md
-$EDITOR bnss-313-statement-draft/format-from-user.md
-```
-
-Each `format-from-user.md` Section 1 requests minimal State identification. **For the full per-State configuration** (court designation taxonomy, Court-Fees Act citation, State Civil Courts Act, Stamp Act, Vakalatnama format, language, paper conventions), copy the right exemplar from `state-config/exemplars/` into your case folder:
+All ten case-type `format-from-user.md` files already ship pre-populated with canonical baselines (**No fail-stop** — do not edit files inside the plugin directory). To declare your State's court designation taxonomy, Court-Fees Act citation, State Civil Courts Act, Stamp Act, Vakalatnama format, language, and paper conventions, copy the right exemplar from `state-config/exemplars/` into your case folder as `state-config.md`:
 
 ```bash
 # Copy the State exemplar matching your practice State to your case folder
@@ -57,12 +41,14 @@ cp <plugin-folder>/state-config/exemplars/<your-state>.md \
    <your-case-folder>/state-config.md
 ```
 
+If you wish to customise the drafting style for a specific matter without modifying plugin source files, place an optional `format-from-user.md` override inside `<your-case-folder>/`.
+
 State exemplars available:
 - `maharashtra.md` — researched · awaiting Registry-acceptance validation
 - `karnataka.md`, `tamil-nadu.md`, `kerala.md`, `andhra-pradesh-telangana.md`, `gujarat.md`, `delhi.md`, `uttar-pradesh-uttarakhand.md`, `madhya-pradesh-chhattisgarh.md`, `west-bengal.md`, `bihar-jharkhand.md`, `punjab-haryana-chandigarh.md`, `rajasthan.md`, `odisha.md` — researched · awaiting Registry validation
 - `north-east-states.md`, `jammu-kashmir-ladakh.md` — stub · community contribution welcomed
 
-Without `state-config.md` AND `format-from-user.md` populated, the Drafter cannot render in your State's idiom.
+Without `state-config.md` in your case folder, the Reader halts and the Drafter cannot render in your State's idiom.
 
 ---
 
@@ -184,13 +170,13 @@ The six-agent pipeline runs (Reader → Format → Drafter → Verifier → Refi
 
 ```
 case-folder/
-├── case-facts.md
-├── format-shell.md
-├── draft-v1.md           draft-v1.docx
-├── verification-report.md
-├── draft-v2.md           draft-v2.docx
-├── opposing-notes.md
-└── final-draft.docx      ← OPEN THIS IN WORD
+├── case-facts.md           case-facts.docx
+├── format-shell.md         format-shell.docx
+├── draft-v1.md             draft-v1.docx
+├── verification-report.md  verification-report.docx
+├── draft-v2.md             draft-v2.docx
+├── opposing-notes.md       opposing-notes.docx
+└── final-draft.md          final-draft.docx      ← OPEN THIS IN WORD
 ```
 
 ---
@@ -222,7 +208,7 @@ This plugin is designed to be portable across Indian States. State-specific elem
 - Pecuniary jurisdiction limits (set by State High Court notifications)
 - Family Court Rules (where Family Courts are established)
 
-Supply these via `state-instruments/` in your case folder, and declare your State in `format-from-user.md` Section 1.
+Supply these via `state-instruments/` in your case folder, and declare your State in `<your-case-folder>/state-config.md` (Section 1 / Section 4).
 
 ---
 
@@ -234,7 +220,7 @@ Supply these via `state-instruments/` in your case folder, and declare your Stat
 
 ## 9. Help and contact
 
-- Bug reports / feature requests / State-validation feedback (especially for non-Maharashtra States): open a GitHub Issue at https://github.com/wolfgang-rush/district-court-drafting/issues
+- Bug reports / feature requests / State-validation feedback (especially for non-Maharashtra States): open a GitHub Issue at https://github.com/Wolfgangrush/district-court-drafting-litigation/issues
 - This project does not have an email contact channel and does not accept private legal-services inquiries.
 - The plugin is released under the MIT licence — see `LICENSE`.
 - For provenance and Bar Council Rule 36 compliance details, see `NOTICE.md`.

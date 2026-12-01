@@ -57,7 +57,7 @@ state_court_fees_act: |
                                                     # Karnataka Court-Fees and Suits Valuation Act 1958
                                                     # Kerala Court-Fees and Suits Valuation Act 1959
                                                     # Andhra Pradesh Court-Fees and Suits Valuation Act 1956 (AP/TG)
-                                                    # West Bengal Court-Fees Act 1971
+                                                    # West Bengal Court-Fees Act 1970
                                                     # Court-Fees Act 1870 (Central — Delhi/UP/MP/Bihar/some others with State amendments)
                                                     # Rajasthan Court-Fees and Suits Valuation Act 1961
 default_court_fee_schedule_citation: |
@@ -139,7 +139,7 @@ notes: |
 
 ## How to use this file
 
-1. Pick the right State exemplar from `state-config/exemplars/` (15 major State exemplars provided).
+1. Pick the right State exemplar from `state-config/exemplars/` (16 State/regional exemplars provided).
 2. Copy to your case folder: `cp state-config/exemplars/<your-state>.md <case-folder>/state-config.md`
 3. Customise the values per your specific court (Pune Sessions vs [bench city] Sessions vs Mumbai City Civil, etc.).
 4. The plugin's Format and Drafter agents read this file alongside the case-type SKILL to render in your State's idiom.

@@ -86,9 +86,9 @@ It is, therefore, prayed that this Hon'ble Court may kindly be pleased to:
 
 (a) Take cognisance of the offences alleged in this complaint under Sections [____] of the BNS 2023 (corresponding to Sections [____] of the IPC 1860);
 
-(b) Record the statement of the Complainant on solemn affirmation under Section 225 of the BNSS 2023 (corresponding to Section 202 of the CrPC 1973);
+(b) Record the statement of the Complainant on solemn affirmation under Section 223 of the BNSS 2023 (corresponding to Section 200 of the CrPC 1973);
 
-(c) Record the statements of the witnesses named in the list filed herewith;
+(c) Record the statements of the witnesses named in the list filed herewith under Section 225 of the BNSS 2023 (corresponding to Section 202 of the CrPC 1973);
 
 (d) Issue process to the Accused under Section 227 of the BNSS 2023 (corresponding to Section 204 of the CrPC 1973) to answer the charge;
 
@@ -97,7 +97,7 @@ It is, therefore, prayed that this Hon'ble Court may kindly be pleased to:
 
 ## Section 7 — Affidavit verification + Advocate Signature Block
 
-(Same patterns as `specific-relief-suit-draft/format-from-user.md` Sections 6-7. Affidavit verification per BNSS Section 297 / CrPC Section 297 — dual citation.)
+(Same patterns as `specific-relief-suit-draft/format-from-user.md` Sections 6-7. Affidavit verification per BNSS Section 333 / CrPC Section 297 — dual citation.)
 
 ---
 

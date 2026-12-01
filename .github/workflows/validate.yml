@@ -11,6 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies
+        run: python3 -m pip install -r requirements.txt pytest
       - name: Validate plugin.json schema
         run: |
           python3 -c "
@@ -29,4 +34,6 @@ jobs:
               sys.exit(1)
           print(f\"✔ plugin.json valid: {p[\"name\"]}@{p[\"version\"]}\")
           "
+      - name: Run repository and render-script tests
+        run: pytest -v tests
 

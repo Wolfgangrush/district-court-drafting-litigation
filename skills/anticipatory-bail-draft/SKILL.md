@@ -114,11 +114,11 @@ exhibit_order:
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+Pre-populated baseline:
 ```
 ${CLAUDE_PLUGIN_ROOT}/skills/anticipatory-bail-draft/format-from-user.md
 ```
-Fail-stop until populated.
+No fail-stop — Drafter uses the shipped baseline automatically. For per-case style overrides without editing plugin source files, place an optional `format-from-user.md` inside `<case-folder>/`.
 
 ## Falsification triggers
 

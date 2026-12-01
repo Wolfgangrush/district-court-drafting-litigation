@@ -16,9 +16,10 @@ Fill every `<<DRAFTER:*>>` marker in `format-shell.md` with original prose autho
 
 - `<case-folder>/case-facts.md` (Reader output)
 - `<case-folder>/format-shell.md` (Format output)
+- `<case-folder>/state-config.md` (State configuration)
 - `<case-folder>/citations.md` (user-confirmed citations only)
 - `${CLAUDE_PLUGIN_ROOT}/skills/<case-type>/SKILL.md`
-- `${CLAUDE_PLUGIN_ROOT}/skills/<case-type>/format-from-user.md`
+- `${CLAUDE_PLUGIN_ROOT}/skills/<case-type>/format-from-user.md` (and optional `<case-folder>/format-from-user.md` override)
 - `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/_drafting_common/SKILL.md`
 - Optional `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/reference.docx` (pandoc template)
@@ -68,8 +69,8 @@ Fill every `<<DRAFTER:*>>` marker in `format-shell.md` with original prose autho
 8. **Render `.docx`:**
    - pandoc with reference template (A4, Times New Roman 12-14pt, 1.5 line spacing, appropriate margins — District convention).
    - Fallback to python-docx.
-   - Filename: `<case-type>_draft-v1_<YYYY-MM-DD>.docx`
-   - NEVER overwrite an existing draft.
+   - Filename: `<case-folder>/draft-v1.md` and `<case-folder>/draft-v1.docx` (if preserving a prior version, archive the old copy with a timestamp suffix rather than renaming the canonical pipeline output).
+   - NEVER overwrite an existing draft silently.
 
 ## Hard rules
 
@@ -94,13 +95,13 @@ When `draft-v1.md` and `draft-v1.docx` are written: signal Verifier.
 
 ## v0.2.1 RENDER DISCIPLINE (load-bearing — Drafter must follow)
 
-**Pandoc + reference.docx + post-pandoc fix script.** The Drafter writes Markdown using the heading discipline below. Pandoc converts the Markdown to `.docx` using the SHIPPED reference.docx at `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/reference.docx` — pre-customised with locked Word styles matching the filing-grade Bombay HC convention (extracted from an actual filed Second Appeal pleading):
+**Pandoc + reference.docx + post-pandoc fix script.** The Drafter writes Markdown using the heading discipline below. Pandoc converts the Markdown to `.docx` using the SHIPPED reference.docx at `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/reference.docx` — pre-customised with locked Word styles matching the District Court convention (per `FORMATTING.md`):
 
 - **Body (Normal)** — TNR 14pt, 1.5 line spacing, justified, 0.5cm first-line indent
-- **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Court / Forum / Tribunal header line and the case-number line
-- **Heading 2** — TNR 14pt **bold + UNDERLINED + centered + letter-spacing** — for spaced section headers (`F A C T S`, `G R O U N D S`, `P R A Y E R`, `I N D E X`, `S Y N O P S I S`, `L I S T   O F   A N N E X U R E S`, `V E R I F I C A T I O N`)
-- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`SUBSTANTIAL QUESTIONS OF LAW`, `ACTS & RULES`, `CITATIONS`) and statutory opening (`WRIT PETITION UNDER ARTICLE 226 …`)
-- **Heading 4** — TNR 14pt **bold + UNDERLINED + left-aligned** — for left-anchored bold-underlined headings (`MOST RESPECTFULLY SHEWETH:`)
+- **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Court header line and the case-number line
+- **Heading 2** — TNR 14pt **bold + UNDERLINED + centered** (Title Case, unspaced by default; e.g., `Statement of Facts`, `Cause of Action`, `Jurisdiction`, `Limitation`, `Court-Fee`, `Prayer`, `Verification`, `List of Documents`) — States preferring spaced uppercase headings (such as Bombay Civil Manual) override via `<case-folder>/reference.docx`
+- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced sub-headings and statutory opening (`SUIT FOR SPECIFIC PERFORMANCE UNDER SECTION 10 OF THE SPECIFIC RELIEF ACT, 1963` / `APPLICATION UNDER SECTION 483 BNSS`)
+- **Heading 4** — TNR 14pt **bold + UNDERLINED + left-aligned** — for left-anchored bold-underlined headings (`The Plaintiff above-named most humbly and respectfully begs to submit as under:`)
 - **Tables** — `tblLayout = fixed`; first row bold centered; cell margins locked
 
 ### Markdown heading mapping
@@ -108,11 +109,11 @@ When `draft-v1.md` and `draft-v1.docx` are written: signal Verifier.
 | Markdown | Rendered as | Used for |
 |---|---|---|
 | `# Heading 1` | Bold centered (no underline) | Court header line; case-number line; cover-page anchors |
-| `## Heading 2` | Bold centered UNDERLINED with letter-spacing | Spaced section headers (`## F A C T S`, `## G R O U N D S`, `## P R A Y E R`, `## I N D E X`, `## S Y N O P S I S`, `## L I S T   O F   A N N E X U R E S`, `## V E R I F I C A T I O N`) |
-| `### Heading 3` | Bold centered UNDERLINED | Unspaced section headers + statutory opening |
-| `#### Heading 4` | Bold left UNDERLINED | `#### MOST RESPECTFULLY SHEWETH:` |
+| `## Heading 2` | Bold centered UNDERLINED | Title Case section headers (`## Statement of Facts`, `## Cause of Action`, `## Jurisdiction`, `## Limitation`, `## Court-Fee`, `## Prayer`, `## Verification`, `## List of Documents`) |
+| `### Heading 3` | Bold centered UNDERLINED | Sub-section headers + statutory opening |
+| `#### Heading 4` | Bold left UNDERLINED | Left-anchored openers |
 | Body paragraph | TNR 14pt justified 1.5 spacing 0.5cm first-line indent | Everything else |
-| `**Bold inline**` | Bold | Property descriptors / annexure markers / key terms inline within Facts narrative |
+| `**Bold inline**` | Bold | Property descriptors / exhibit markers / key terms inline within Facts narrative |
 
 ### Bold-number paragraph convention
 
@@ -136,7 +137,7 @@ Do NOT auto-generate a fresh reference.docx in the case folder. Use the shipped 
 
 ### Cover-page discipline
 
-INDEX, SYNOPSIS, LIST OF ANNEXURES each begin on a new page (`\newpage` in Markdown) and carry ONLY: forum header (`#`) + case-number line (`#`) + short cause-title (Petitioner short name `///VERSUS///` Respondent short name) + section header (`##`) + table + Counsel block. DO NOT repeat the full party address block on cover pages.
+LIST OF DOCUMENTS / EXHIBITS and any accompanying applications begin on a new page (`\newpage` in Markdown) and carry ONLY: forum header (`#`) + case-number line (`#`) + short cause-title (`[Plaintiff / Applicant]` `...VERSUS...` `[Defendant / Non-Applicant]`) + section header (`##`) + table + Counsel block. DO NOT repeat the full party address block on cover/schedule pages.
 
 ### Pipeline-optionality (advocate-cost discipline)
 

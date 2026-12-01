@@ -99,9 +99,9 @@ The universal section order from the base applies. Slot-specific notes for Speci
 | 3a | (Mandatory) Readiness and Willingness paragraph | Express averment under Section 16(c) Specific Relief Act — LOAD-BEARING. Authored fresh from the case folder; no corpus prose lifted. |
 | 4 | Particulars of Claim | Identifies the specific contract / right / property / status, the breach, and the relief sought. |
 | 5 | Jurisdiction | Section 16(d) CPC — where the suit is for specific performance of contract for sale / lease / mortgage of immovable property, the suit is filed where the property is situated. For pure declaration / injunction suits, Section 20 CPC (where defendant resides or cause of action arose). |
-| 6 | Limitation | Article 54 (Specific Performance — 3 years from date fixed for performance or from notice of refusal) / Article 58 (Declaration) / Article 113 (Injunction). Drafter computes from `case-facts.md` Section 4. |
+| 6 | Limitation | Article 54 (Specific Performance — 3 years from date fixed for performance or from notice of refusal) / Article 58 (Declaration) / Article 113 (Injunction). Drafter computes from `case-facts.md` Section 5. |
 | 7 | Court-Fee | Per State Court-Fees Schedule and the suit value. |
-| 8 | Prayer | Specific relief enumerated in numbered clauses: (a) decree of specific performance directing the defendant to execute and register the sale deed; (b) in the alternative, decree for refund + interest + damages under Section 22; (c) permanent injunction restraining the defendant from alienating / encumbering / parting with possession of the suit property pending the disposal; (d) costs of the suit; (e) catchall. |
+| 8 | Prayer | Specific relief enumerated in numbered clauses: (a) decree of specific performance directing the defendant to execute and register the sale deed; (b) in the alternative, decree for refund + interest + damages under Section 22; (c) decree of perpetual injunction (Section 38 Specific Relief Act, 1963) restraining the defendant from alienating / encumbering / parting with possession of the suit property (interim protection pending disposal of the suit is sought separately via an accompanying temporary injunction application under Order XXXIX Rules 1 and 2 CPC); (d) costs of the suit; (e) catchall. |
 | 9 | Verification | CPC Order VI Rule 15, verbatim. |
 | 10 | Place + Date + Advocate signature | Plaintiff's advocate with Bar Council enrolment number. |
 | 11 | Schedule of Property | Mandatory for immovable-property suits — full description per `_district_pleading_base` Section 3. |
@@ -115,7 +115,7 @@ The universal section order from the base applies. Slot-specific notes for Speci
 
 3. **Alternative relief under Section 22.** The Prayer must offer the alternative relief of refund + interest + damages, in case specific performance is refused as a matter of discretion under Section 20.
 
-4. **Court-Fee citation.** The plaint must explicitly state the Court-Fees Act schedule under which the fee is paid. State-specific; the user supplies the State in `format-from-user.md` Section 7.
+4. **Court-Fee citation.** The plaint must explicitly state the Court-Fees Act schedule under which the fee is paid. State-specific; the user supplies the State in `<case-folder>/state-config.md` (Section 1 / Section 4).
 
 5. **Schedule of Property is mandatory for immovable-property suits.** The Drafter halts the .docx render if the case folder lacks the property description.
 
@@ -127,13 +127,13 @@ The universal section order from the base applies. Slot-specific notes for Speci
 
 ## Format reference (case-type prose)
 
-🟡 **Place the case-type-specific format text in the file referenced below.**
+Pre-populated baseline:
 
 ```
 ${CLAUDE_PLUGIN_ROOT}/skills/specific-relief-suit-draft/format-from-user.md
 ```
 
-User pastes preferred style references. **Fail-stop until populated.**
+No fail-stop — Drafter uses the shipped baseline automatically. For per-case style overrides without editing plugin source files, place an optional `format-from-user.md` inside `<case-folder>/`.
 
 ## Falsification triggers
 

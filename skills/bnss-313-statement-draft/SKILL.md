@@ -39,10 +39,11 @@ nature_of_statement: |
   a substitute for oath-bearing). However, false or inconsistent answers
   may be relied upon by the prosecution as adverse circumstances.
 sequence_in_trial: |
-  · After prosecution evidence is closed (BNSS Section 348(2));
-  · Before defence evidence is led;
-  · The court generally takes the statement before charge in summons cases
-    (BNSS Section 274 / 275) and after charge in warrant cases (BNSS Section 269+).
+  · Mandatory examination under Section 351(1)(b) BNSS (Section 313(1)(b) CrPC):
+    after the witnesses for the prosecution have been examined and before the
+    accused is called on for his defence (applies to both summons and warrant trials);
+  · Discretionary questioning under Section 351(1)(a) BNSS (Section 313(1)(a) CrPC):
+    at any stage of the inquiry or trial without prior warning.
 mandatory_paragraphs:
   - identification_of_each_incriminating_circumstance: |
       For each incriminating circumstance in the prosecution evidence, the
@@ -132,11 +133,11 @@ OPENING STATEMENT (where allowed by court)
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+Pre-populated baseline:
 ```
 ${CLAUDE_PLUGIN_ROOT}/skills/bnss-313-statement-draft/format-from-user.md
 ```
-Fail-stop until populated.
+No fail-stop — Drafter uses the shipped baseline automatically. For per-case style overrides without editing plugin source files, place an optional `format-from-user.md` inside `<case-folder>/`.
 
 ## Falsification triggers
 

@@ -41,11 +41,11 @@ limitation_basis: |
     · Suits for possession — Article 65 (12 years from adverse possession)
     · Suits for partition — Article 110 (12 years)
     · Suits for damages for breach of contract — Article 55
-  Drafter computes from `case-facts.md` Section 4.
+  Drafter computes from `case-facts.md` Section 5.
 court_fee_basis: |
   State Court-Fees Act. Ad valorem on the suit value, except where the State
   Schedule fixes a specific fee for the suit type. Drafter cites the specific
-  Schedule entry from `format-from-user.md` Section 7 (user's State Court-Fees Act).
+  Schedule entry from `<case-folder>/state-config.md` Section 4 (user's State Court-Fees Act).
 mandatory_paragraphs_plaint:
   - cause_of_action: |
       Order VII Rule 1(e) CPC — distinct numbered paragraph stating when
@@ -142,11 +142,11 @@ The universal section order from `_district_pleading_base` applies. Plaint vs WS
 
 ## Format reference
 
-🟡 **Place the case-type-specific format text in:**
+Pre-populated baseline:
 ```
 ${CLAUDE_PLUGIN_ROOT}/skills/plaint-ws-draft/format-from-user.md
 ```
-Fail-stop until populated.
+No fail-stop — Drafter uses the shipped baseline automatically. For per-case style overrides without editing plugin source files, place an optional `format-from-user.md` inside `<case-folder>/`.
 
 ## Falsification triggers
 

@@ -47,6 +47,11 @@ if [ ! -f "$INPUT_MD" ]; then
     exit 2
 fi
 
+if ! command -v pandoc >/dev/null 2>&1; then
+    echo "ERROR: pandoc is not installed or not on PATH. Install pandoc (e.g., brew install pandoc / sudo apt install pandoc)." >&2
+    exit 2
+fi
+
 # Step 1 — pandoc → .docx with locked Word styles
 pandoc "$INPUT_MD" -o "$OUTPUT_DOCX" \
     --reference-doc="$REF_DOCX" \
@@ -54,6 +59,14 @@ pandoc "$INPUT_MD" -o "$OUTPUT_DOCX" \
 
 # Step 2 — force table column widths
 if [ -f "$SCRIPT_DIR/fix_docx_tables.py" ]; then
+    if ! command -v python3 >/dev/null 2>&1; then
+        echo "ERROR: python3 is required to run fix_docx_tables.py." >&2
+        exit 2
+    fi
+    if ! python3 -c "import docx" 2>/dev/null; then
+        echo "ERROR: python-docx is not installed. Run: pip install -r requirements.txt" >&2
+        exit 2
+    fi
     python3 "$SCRIPT_DIR/fix_docx_tables.py" "$OUTPUT_DOCX"
 fi
 

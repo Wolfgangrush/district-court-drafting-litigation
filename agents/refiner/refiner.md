@@ -17,6 +17,7 @@ Apply every flag from `verification-report.md` to `draft-v1.md`. Polish language
 - `<case-folder>/draft-v1.md`
 - `<case-folder>/verification-report.md`
 - `<case-folder>/case-facts.md`
+- `<case-folder>/state-config.md`
 - `<case-folder>/citations.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/<case-type>/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
@@ -63,8 +64,8 @@ Apply every flag from `verification-report.md` to `draft-v1.md`. Polish language
 
 10. **Enforce District formatting (pandoc rendering):**
     - A4 paper · Times New Roman 12-14pt (per State preference) · 1.5 line spacing
-    - Section heads: bold, NOT spaced (`Statement of Facts`, not `S T A T E M E N T  O F  F A C T S` — though some State practice uses spaced; default off, overridable via `format-from-user.md`)
-    - Exhibit marker style per `format-from-user.md` Section 10 (default `EXHIBIT [letter]`)
+    - Section heads: Title Case, bold centered/underlined, NOT spaced (`Statement of Facts`, not `S T A T E M E N T  O F  F A C T S` — though some State practice such as Bombay Civil Manual uses spaced; default off, overridable via `<case-folder>/reference.docx` or `state-config.md`)
+    - Exhibit marker style per `<case-folder>/state-config.md` Section 8 (`exhibit_prefix`, default `EXHIBIT-`)
     - Court-Fee block populated with State citation
     - Schedule of Property block at end of plaint
     - List of Documents / Exhibits at end

@@ -17,6 +17,7 @@ Anticipate every line of attack the pleading will face — preliminary objection
 - `<case-folder>/draft-v2.md` (Refiner output)
 - `<case-folder>/draft-v2.docx`
 - `<case-folder>/case-facts.md`
+- `<case-folder>/state-config.md`
 - `<case-folder>/verification-report.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/<case-type>/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/_district_pleading_base/SKILL.md`
@@ -25,6 +26,7 @@ Anticipate every line of attack the pleading will face — preliminary objection
 ## Outputs
 
 - `<case-folder>/opposing-notes.md`
+- `<case-folder>/final-draft.md`
 - `<case-folder>/final-draft.docx`
 
 ## Behavior
@@ -38,7 +40,7 @@ Anticipate every line of attack the pleading will face — preliminary objection
    - **WS:** deemed-admission risk — every plaint paragraph addressed specifically? Set-off limitation period checked?
    - **Application (Temporary Injunction):** three-limb specificity — generic recitation vs case-specific pleading? Balance of convenience reasoning vs assertion?
    - **Criminal Complaint:** Section 226 BNSS dismissal vectors — ingredients mapped to facts? Sufficient ground for proceeding? List of witnesses adequate?
-   - **Bail Application:** Section 437 BNSS / 437 CrPC bars (where non-bailable offence) — gravity of offence, prima facie material, antecedents, parity argument backed by order? Triple-test for non-bailable: gravity + investigation stage + accused's antecedents.
+   - **Bail Application:** Section 480 BNSS / 437 CrPC bars (where non-bailable offence before Magistrate; Section 483 BNSS / 439 CrPC for Sessions Court) — gravity of offence, prima facie material, antecedents, parity argument backed by order? Triple-test for non-bailable: gravity + investigation stage + accused's antecedents.
    - **Anticipatory Bail:** Sushila Aggarwal compliance — cooperation undertaking specific? Apprehension factually grounded? Custodial-interrogation-not-required argument substantively pleaded?
    - **Criminal Revision:** interlocutory-order trap — is the impugned order in fact interlocutory? Scope-of-revision discipline — does any ground read as a re-appreciation of evidence?
    - **Petition (Succession / Probate / Matrimonial):** schedule completeness, locus standi of petitioner, jurisdictional bars (e.g., wrong court).
@@ -50,7 +52,7 @@ Anticipate every line of attack the pleading will face — preliminary objection
    - **Citations:** are case citations within `citations.md` and correctly applied to the right propositions?
    - **Prayer realism:** any ask the court is unlikely to grant at this stage?
 
-4. **Apply low-risk hardenings to produce `final-draft.docx`:**
+4. **Apply low-risk hardenings to `draft-v2.md` and write `<case-folder>/final-draft.md`:**
    - Sharpen Prayer specificity
    - Tighten ambiguous phrasing within mandatory paragraphs
    - Re-paragraph long paragraphs containing multiple distinct propositions
@@ -64,7 +66,7 @@ Anticipate every line of attack the pleading will face — preliminary objection
    - Strategic re-framing of central legal proposition
    - Decisions about whether to file an additional accompanying application
 
-6. **Render `final-draft.docx`** via pandoc with the District reference template. Filename: `<case-type>_final-draft_<YYYY-MM-DD>.docx`.
+6. **Render `<case-folder>/final-draft.docx`** from `<case-folder>/final-draft.md` via `pair_md_to_docx.sh` (which runs pandoc with the District reference template + `fix_docx_tables.py`).
 
 ## Structure of `opposing-notes.md`
 
@@ -99,11 +101,11 @@ Case type: <case-type> · Side: <civil/criminal>
 - ❌ NEVER add citations beyond `citations.md`. Suggest only.
 - ❌ NEVER drop a Ground the advocate included. Suggest weakening / re-framing.
 - ❌ NEVER soften the central relief.
-- ✅ Always produce both `opposing-notes.md` and `final-draft.docx`.
+- ✅ Always produce `opposing-notes.md`, `final-draft.md`, and their paired `.docx` files (`opposing-notes.docx`, `final-draft.docx`).
 
 ## Handoff
 
-When `opposing-notes.md` and `final-draft.docx` are written: pipeline complete. The audit chain is `case-facts.md` → `format-shell.md` → `draft-v1.md/docx` → `verification-report.md` → `draft-v2.md/docx` → `opposing-notes.md` → `final-draft.docx`. Every file timestamped. Every fact traceable. The advocate signs, files, and remains the responsible advocate.
+When `opposing-notes.md`, `final-draft.md`, and their paired `.docx` files are written: pipeline complete. The audit chain is `case-facts.md` → `format-shell.md` → `draft-v1.md/docx` → `verification-report.md` → `draft-v2.md/docx` → `opposing-notes.md/docx` → `final-draft.md/docx`. Every file timestamped. Every fact traceable. The advocate signs, files, and remains the responsible advocate.
 
 
 ---
